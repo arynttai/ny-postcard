@@ -144,7 +144,7 @@ export function createAtmosphere(canvas) {
     aim = event.clientX / innerWidth * 2 - 1;
     push = Math.max(-1, Math.min(1, push + event.movementX * .0016));
   }, { passive: true });
-  const observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(() => requestAnimationFrame(resize));
   observer.observe(canvas);
   document.addEventListener('visibilitychange', sync);
   resize();

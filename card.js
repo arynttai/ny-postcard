@@ -48,11 +48,10 @@ function personalize() {
 
 // без WebGL 2 остаётся версия на CSS
 const staging = (async () => {
-  root.classList.add('loading');
   const canvas = document.querySelector('.theatre');
   try {
     const made = createTheatre(canvas, stage, greeting.recipient.trim());
-    const late = new Promise((_, reject) => setTimeout(reject, 9000, new Error('The scene took too long to load')));
+    const late = new Promise((_, reject) => setTimeout(reject, 15000, new Error('The scene took too long to load')));
     theatre = await Promise.race([made, late]);
     canvas.addEventListener('webglcontextlost', () => {
       sequence?.clear();

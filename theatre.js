@@ -104,7 +104,7 @@ export async function createTheatre(canvas, stage, name) {
 
   let W = 1, H = 1, room = 1, ratio = 1, quality = 1;
   let home, letter, slip = [0, 0];
-  let t = 0, clock = 0, playing, destroyed = false, still = false, frame, last = 0, slow = 0;
+  let t = 0, clock = 0, playing, destroyed = false, still = false, frame, last = 0, times = [];
   let born = 0;
   const pointer = { x: 0, y: 0, seen: false, eyeX: 0, eyeY: 0, kick: 0 };
   const lamp = { x: 0, y: 0, z: 190, power: 0 };
@@ -120,7 +120,7 @@ export async function createTheatre(canvas, stage, name) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     W = w; H = h; room = innerHeight;
-    ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3400000 / (W * H))) * quality;
+    ratio = Math.min(devicePixelRatio, W < 600 ? 3 : 2, Math.sqrt(3400000 / (W * H))) * quality;
     const pw = Math.round(W * ratio), ph = Math.round(H * ratio);
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
     ratio = pw / W;
@@ -315,7 +315,7 @@ export async function createTheatre(canvas, stage, name) {
     const touch = [lamp.x, lamp.y, lamp.z + (sheetAt[2] || 0) * follow, lamp.power * (.3 + .7 * arrive)];
     const optics = {
       uView: [W, H], uCamera: cam, uRatio: ratio, uTime: clock, uTouch: touch, uShadowBox: shadowBox, uShadow: 0,
-      uExposure: (.02 + .98 * arrive) * (1 + flare * .1), uEye: eye,
+      uExposure: (.4 + .6 * arrive) * (1 + flare * .1), uEye: eye,
     };
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, shadows.map);
@@ -486,9 +486,15 @@ export async function createTheatre(canvas, stage, name) {
     }
     advance(dt);
     render();
-    // снижаем разрешение, если кадры не успевают
-    slow = real > .024 && real < .2 ? slow + 1 : Math.max(0, slow - .5);
-    if (slow > 26 && quality > .5) { quality *= .8; slow = 0; layout(); }
+    // ровные 30 кадров — это энергосбережение, разрешение тут ни при чём
+    if (real < .2) times.push(real * 1000);
+    if (times.length >= 60) {
+      times.sort((a, b) => a - b);
+      const [low, mid, high] = [12, 30, 48].map(i => times[i]);
+      const capped = Math.abs(mid - 33.3) < 2 && high - low < 5;
+      times = [];
+      if (mid > 24 && !capped && quality > .7) { quality -= .15; layout(); render(); }
+    }
     if (playing && (playing.speed > 0 ? t >= LENGTH : t <= 0)) finish();
   }
   function finish() {
@@ -504,9 +510,18 @@ export async function createTheatre(canvas, stage, name) {
     frame = requestAnimationFrame(tick);
   }
 
-  const observer = new ResizeObserver(() => { layout(); render(); });
-  observer.observe(canvas);
-  observer.observe(find('.letter'));
+  let queued, watching = false;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(queued);
+    queued = requestAnimationFrame(() => {
+      if (destroyed) return;
+      layout();
+      render();
+      if (!watching) observer.observe(find('.letter'));
+      watching = true;
+    });
+  });
+  setTimeout(() => destroyed || observer.observe(canvas));
   tall.addEventListener('change', async () => {
     if (!plates[plateName()]) await loadPlate(plateName()).catch(() => {});
     layout(); render();

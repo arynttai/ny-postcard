@@ -194,7 +194,7 @@ vec3 diorama(vec2 q) {
   float depth = uTreeBox.w; vec2 far = q + ray.xy * depth;
   float lift = uWindow.y + uWindow.w;
   vec2 c = vec2(uWindow.x, uWindow.y + uWindow.w * .5);
-  float lod = max(0., log2(864. / uTreeBox.z * fwidth(q.x)) - .35);
+  float lod = max(0., log2(864. / uTreeBox.z * fwidth(q.x)) - .7);
   // фон
   vec2 b = (far - c) / uWindow.w;
   float warm = exp(-dot(b * vec2(1.5, 1.), b * vec2(1.5, 1.)) * 5.);

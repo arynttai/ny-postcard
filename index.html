@@ -6,11 +6,14 @@
   <meta name="theme-color" content="#26040c">
   <meta name="description" content="Открой новогоднее письмо с тёплыми пожеланиями.">
   <title>Новогоднее письмо</title>
+  <style>html { background: #26040c; }</style>
+  <script>document.documentElement.className = 'loading';</script>
   <link rel="icon" href="./art/seal.webp">
   <link rel="preload" media="(max-width: 500px)" href="./art/envelope-small.webp" as="image" fetchpriority="high">
   <link rel="preload" media="(min-width: 501px)" href="./art/envelope.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./art/tree.webp" as="image">
   <link rel="stylesheet" href="./scene.css">
-  <script type="module" src="./card.js"></script>
+  <script type="module" src="./card.js" onerror="document.documentElement.className = ''"></script>
 </head>
 <body>
   <div class="table" aria-hidden="true">
