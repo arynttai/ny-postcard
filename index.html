@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#26040c">
+  <meta name="description" content="Открой новогоднее письмо с тёплыми пожеланиями.">
+  <title>Новогоднее письмо</title>
+  <link rel="icon" href="./art/seal.webp">
+  <link rel="preload" media="(max-width: 500px)" href="./art/envelope-small.webp" as="image" fetchpriority="high">
+  <link rel="preload" media="(min-width: 501px)" href="./art/envelope.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./scene.css">
+  <script type="module" src="./card.js"></script>
+</head>
+<body>
+  <div class="table" aria-hidden="true">
+    <div class="still-life">
+      <picture>
+        <source media="(max-aspect-ratio: 9/10)" srcset="./art/winter.webp">
+        <img src="./art/table.webp" alt="" fetchpriority="high">
+      </picture>
+      <div class="fairy-lights"></div>
+    </div>
+  </div>
+
+  <canvas class="theatre" aria-hidden="true"></canvas>
+
+  <main>
+    <div class="stage" data-scene="sealed">
+      <div class="mail lining" aria-hidden="true"></div>
+      <div class="mail lid" aria-hidden="true">
+        <div class="hinge">
+          <div class="flap front">
+            <span class="inscription"></span>
+            <svg class="crest" viewBox="100 0 100 108" fill="url(#foil)">
+              <defs>
+                <linearGradient id="foil" x1="0" y1="0" x2=".35" y2="1">
+                  <stop stop-color="#bf783a"/>
+                  <stop offset=".3" stop-color="#ffdfa1"/>
+                  <stop offset=".57" stop-color="#fff0b4"/>
+                  <stop offset=".82" stop-color="#d49343"/>
+                  <stop offset="1" stop-color="#f8c76f"/>
+                </linearGradient>
+              </defs>
+              <path d="M150 1L156 39L180 22L163 47L198 53L163 59L180 84L156 67L150 107L144 67L120 84L137 59L102 53L137 47L120 22L144 39Z"/>
+              <path fill="#ae611c" opacity=".72" d="M150 53V1L156 39ZM150 53L180 22L163 47ZM150 53H198L163 59ZM150 53L180 84L156 67ZM150 53V107L144 67ZM150 53L120 84L137 59ZM150 53H102L137 47ZM150 53L120 22L144 39Z"/>
+              <circle cx="150" cy="53" r="4" fill="#fff3c2"/>
+            </svg>
+          </div>
+          <div class="flap reverse"></div>
+        </div>
+      </div>
+
+      <article class="letter" hidden inert aria-labelledby="heading">
+        <div class="frame" aria-hidden="true"></div>
+        <div class="tree">
+          <img src="./art/tree.webp" alt="Новогодняя ёлка с золотой звездой и подарками" width="864" height="1152" decoding="sync">
+          <div class="sparkles" aria-hidden="true"></div>
+          <div class="star" aria-hidden="true"></div>
+        </div>
+        <div class="words">
+          <h1 id="heading" tabindex="-1"></h1>
+          <h2></h2>
+          <span class="rule" aria-hidden="true"></span>
+          <div class="wish"></div>
+          <strong class="signed"></strong>
+        </div>
+      </article>
+
+      <div class="mail pocket" aria-hidden="true"></div>
+      <button class="mail open" type="button">
+        <span class="seal" aria-hidden="true">
+          <span class="wax left"></span><span class="wax right"></span>
+        </span>
+        <span class="hint">Нажми, чтобы открыть</span>
+      </button>
+      <button class="replay" type="button" hidden>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5v6h6M3 11a9 9 0 1 1 2.3 7"/>
+        </svg>
+        Начать заново
+      </button>
+    </div>
+    <noscript>Включите JavaScript, чтобы открыть новогоднее письмо.</noscript>
+  </main>
+
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <button class="music" type="button" aria-label="Включить музыку" title="Включить музыку" aria-pressed="false">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path class="note" d="M8.6 17.6a3.8 2.85 -19 1 1 -1.6 -2.2V5.6L20 3v12.3a3.8 2.85 -19 1 1 -1.6 -2.2V7.8L8.6 9.7Z"/>
+      <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+    </svg>
+  </button>
+  <div class="status" role="status"></div>
+  <audio preload="none" loop src="./winter.mp3"></audio>
+</body>
+</html>
